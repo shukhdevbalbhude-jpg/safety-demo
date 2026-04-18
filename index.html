@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Siksha Demo</title>
+</head>
+<body style="text-align: center; padding-top: 50px; font-family: sans-serif;">
+
+    <h2>सुरक्षा टेस्ट डेमो</h2>
+    <p>यह चेक करने के लिए कि कोड कैसे काम करता है, बटन दबाएं:</p>
+    
+    <button id="notifyBtn" style="padding: 15px; background: blue; color: white; border: none; border-radius: 5px; cursor: pointer;">
+        मैसेज भेजें
+    </button>
+
+    <script>
+        const btn = document.getElementById('notifyBtn');
+
+        btn.addEventListener('click', () => {
+            // पहला चेक: बटन काम कर रहा है या नहीं
+            alert("बटन दब गया है! अब परमिशन चेक होगी..."); 
+            
+            Notification.requestPermission().then(perm => {
+                // दूसरा चेक: ब्राउज़र का जवाब क्या है
+                alert("ब्राउज़र का जवाब: " + perm); 
+                
+                if (perm === 'granted') {
+                    new Notification("Payment Received", {
+                        body: "₹500.00 आपके खाते में जमा हुए (Cashback)",
+                        icon: "https://cdn-icons-png.flaticon.com/512/4311/4311110.png" 
+                    });
+                } else {
+                    alert("नोटिफिकेशन नहीं दिखा क्योंकि परमिशन: " + perm);
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
